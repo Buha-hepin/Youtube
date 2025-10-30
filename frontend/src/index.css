@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+:root {
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #000000;
+}
+.logo{
+  
+  background-color: rgba(0, 0, 0, 0);
+  backdrop-filter: blur(8px);
+}
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+
+.line{
+  border-radius: 50%;
+}
+
+
+::-webkit-scrollbar{
+  width: 8px;
+}
+::-webkit-scrollbar-track{
+    background-color: #45454538;
+}
+::-webkit-scrollbar-thumb{
+  background-color: #6c6c6c68;
+  border-radius: 20px;
+  height: 20px;
+}
+.container{
+  background: transparent;
+}
+
+.home{
+  background: linear-gradient(45deg, rgba(0,0,0,1) 0%, rgba(0,31,87,1) 62%, rgba(0,0,0,1) 100%);
+}
+.grid{
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+}
+.logo1{
+  background-color: rgba(0, 0, 0, 0);
+  backdrop-filter: blur(30px);
+}
+
+.box:hover{
+  background-color: #222222;
+
+}
