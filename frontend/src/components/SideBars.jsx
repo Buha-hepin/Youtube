@@ -10,7 +10,7 @@ function SideBars() {
   return (
     <>
     
-      <div className="container h-screen max-w-56 min-w-56 bg-transparent overflow-y-scroll   fixed z-10">
+      <div className="container text-white h-screen max-w-56 min-w-56 bg-transparent overflow-y-scroll z-50   fixed">
         <div className="  div flex sticky top-0 w-full h-11 ">
          <div className="  logo h-11 w-full justify-around text-white text-2xl flex ">
            <div className='flex justify-center shadow-2xl shadow-black-900 bg-transparent items-center'><img  className=' w-2/4 ' src={logo}/></div>
@@ -20,13 +20,13 @@ function SideBars() {
         <div className="manu all flex-col place-items-center">
            <div className="manu h-28 w-full pt-4 font-medium text-sm   ">
               <NavLink to="/" className='box h-9 w-11/12 pl-3 rounded-lg flex justify-start items-center text-white'>
-                <i className="fa-solid fa-house"></i> 
-                <p className='pl-4'>Home</p>
+                <i className="fa-solid fa-house text-white"></i> 
+                <p className='pl-4 text-white'>Home</p>
               </NavLink>
 
               <NavLink to="/subscription" className='box h-9 w-11/12 pl-3 rounded-lg flex justify-start items-center text-white'>
-                <i className="fa-solid fa-clapperboard"></i> 
-                <p className='pl-4'>Subscription</p>
+                <i className="fa-solid fa-clapperboard text-white"></i> 
+                <p className='pl-4 text-white'>Subscription</p>
               </NavLink>
           </div>
         </div>
@@ -39,23 +39,23 @@ function SideBars() {
               </div> 
 
               <NavLink to="/history" className='box h-9 w-11/12 pl-3 rounded-lg flex justify-start items-center text-white'>
-                <i className="fa-solid fa-clock-rotate-left"></i> 
-                <p className='pl-4'>History</p>
+                <i className="fa-solid fa-clock-rotate-left text-white"></i> 
+                <p className='pl-4 text-white'>History</p>
               </NavLink>
 
               <NavLink to="/playlist" className='box h-9 w-11/12 pl-3 rounded-lg flex justify-start items-center text-white'>
-                <i className="fa-solid fa-film"></i> 
-                <p className='pl-4'>Playlist</p>
+                <i className="fa-solid fa-film text-white"></i> 
+                <p className='pl-4 text-white'>Playlist</p>
               </NavLink>
 
               <NavLink to="/watchlater" className='box h-9 w-11/12 pl-3 rounded-lg flex justify-start items-center text-white'>
-                <i className="fa-regular fa-clock"></i> 
-                <p className='pl-4'>Watch Later</p>
+                <i className="fa-regular fa-clock text-white"></i> 
+                <p className='pl-4 text-white'>Watch Later</p>
               </NavLink>
 
               <NavLink to="/likedvideo" className='box h-9 w-11/12 pl-3 rounded-lg flex justify-start items-center text-white'>
-                <i className="fa-regular fa-thumbs-up"></i> 
-                <p className='pl-4'>Liked Videos</p>
+                <i className="fa-regular fa-thumbs-up text-white"></i> 
+                <p className='pl-4 text-white'>Liked Videos</p>
               </NavLink>
           </div>
        </div>

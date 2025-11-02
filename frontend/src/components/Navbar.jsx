@@ -4,7 +4,7 @@ import { NavLink } from 'react-router-dom';
 function Navbar(){
     return (
         <>
-    <div className="nevbar  h-16 w-full pl-56 bg-black  fixed logo1 z-50">
+    <div className="nevbar  h-16 w-full pl-56 bg-black  fixed logo1 z-40">
         <div className="h-16 w-full bg-black flex justify-center items-center" >
           <div className='h-9 w-10/12  flex justify-center'>
              <div className="search h-full w-2/4 ml-3/4  rounded-full flex border-2 border-solid border-neutral-500">
