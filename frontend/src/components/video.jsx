@@ -204,7 +204,8 @@ function Video() {
         });
 
         if (!response.ok) {
-          throw new Error("You don't have access to this video. Please login again.");
+          alert('login again')
+          navigate('/login')
         }
 
         const data = await response.json();

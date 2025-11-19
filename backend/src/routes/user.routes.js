@@ -33,6 +33,9 @@ router.route("/History").post(verifyJWT ,History)
 router.route("/WatchLater").post(verifyJWT ,WatchLater)
 router.route("/likedVideos").post(verifyJWT ,LikedVideos)
 
+// router.route("/AddToPlaylist").post(verifyJWT ,AddToPlaylist)
+// router.route("/AddLikeVideo").post(verifyJWT ,AddLikeVideo)
+
 //secured route
 router.route("/logout").post(verifyJWT ,logOutUser)
 

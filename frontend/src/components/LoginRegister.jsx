@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import background from '../image/background.jpg';
+import { NavLink } from "react-router-dom";
 
 
 
@@ -53,12 +54,11 @@ const handleChange = (e, formType) => {
         body: JSON.stringify(loginForm),
           credentials: "include"
       });
-
+   console.log(res)
       const data = await res.json();
       const token = data?.data?.Token
       if (res.ok) {
         setMessage("Login successful!");
-        console.log("Signed In:", data);
         localStorage.setItem('Token', token)
         localStorage.setItem('User', JSON.stringify(loginForm))
         localStorage.setItem('_id', data?.data?.logedInUser?._id)
@@ -90,13 +90,15 @@ const handleChange = (e, formType) => {
 
       const data = await res.json();
       if (res.ok) {
-        setMessage("Account created successfully!");
+        alert('Account created successfully! Please login.')
         console.log("Signed Up:", data);
       } else {
+        alert('Signup failed')
         setMessage(data.message || "Signup failed!");
       }
     } catch (error) {
       console.error(error);
+      alert('Something went wrong during Sign Up.')
       setMessage("Something went wrong during Sign Up.");
     }
   };
@@ -218,13 +220,15 @@ const handleChange = (e, formType) => {
               className="bg-gray-200 px-4 py-2 my-2 w-full rounded text-black"
               required
             />
-           
+           <NavLink to="/" className="w-full flex justify-center">
+              
             <button
               type="submit"
               className="mt-4 px-8 py-2 rounded-full bg-pink-600 text-white font-bold uppercase text-sm"
             >
               Login
             </button>
+           </NavLink>
             {message && (
         <p className="mt-4 text-center text-sm text-red-500">{message}</p>
       )}

@@ -68,6 +68,41 @@ const getvideo = asyncHandler(async (req, res) => {
     });
 });
 
+const AddToPlaylist = asyncHandler(async (req, res) => {
+    // Implementation for adding video to playlist
+    const {videoId} = req.body;
+
+   //check video id is provided or not ...
+    if(!videoId) {
+         throw new ApiError( 400,"Video ID is required")
+    } 
+
+     //get token from local storage
+     const userToken = localStorage.getItem('Token')
+      if(!userToken) {
+        throw new ApiError(400,"User not authenticated")
+      }
+
+      //find user by token
+      const user  = await User.findOne({token: userToken})
+      if(!user) {
+        throw new ApiError(404,"User not found")
+      }
+
+      // add video to playlist
+      user.playList.push(videoId)
+      await user.save()
+
+      return res.status(200).json({
+        success: true,
+        message: "Video added to playlist successfully"
+      });
+});
+
+const AddLikeVideo = asyncHandler(async (req, res) => {
+    // Implementation for adding video to liked videos
+});
+
 export {
         getUserPlaylist,
         History,
