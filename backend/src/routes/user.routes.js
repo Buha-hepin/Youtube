@@ -10,6 +10,7 @@ import {WatchLater} from "../controllers/video.cntroller.js";
 import {LikedVideos} from "../controllers/video.cntroller.js";  
 import { verifyJWT } from "../middlewares/auth.middleware.js";
 import { getvideo } from "../controllers/video.cntroller.js";
+import { addInHistory } from "../controllers/video.cntroller.js";
 
 const router = Router()
 
@@ -25,10 +26,12 @@ router.route("/register").post(
         }
     ]),
     registerUser )
+
 router.route("/login").post(loginUser)
 
 router.route("/playlist/:id").post(verifyJWT ,getUserPlaylist)
-router.route("/video/play/:videoId").post(verifyJWT ,getvideo)
+
+router.route("/video/play/:videoId").post(verifyJWT,getvideo,addInHistory)
 router.route("/History").post(verifyJWT ,History)
 router.route("/WatchLater").post(verifyJWT ,WatchLater)
 router.route("/likedVideos").post(verifyJWT ,LikedVideos)

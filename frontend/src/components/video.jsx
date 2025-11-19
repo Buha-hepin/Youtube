@@ -212,7 +212,7 @@ function Video() {
         setVideo(data);
 
         const details = await getVideoDetails(videoId);
-        console.log(details.cetagories);
+        
         setVideoInfo(details);
 
         if (details?.cetagories) {
