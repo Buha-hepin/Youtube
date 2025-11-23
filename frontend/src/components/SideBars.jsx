@@ -13,7 +13,11 @@ function SideBars() {
       <div className="container text-white h-screen max-w-56 min-w-56 bg-transparent overflow-y-scroll z-50   fixed">
         <div className="  div flex sticky top-0 w-full h-11 ">
          <div className="  logo h-11 w-full justify-around text-white text-2xl flex ">
-           <div className='flex justify-center shadow-2xl shadow-black-900 bg-transparent items-center'><img  className=' w-2/4 ' src={logo}/></div>
+           <div className='flex justify-center shadow-2xl shadow-black-900 bg-transparent items-center'>
+            <NavLink to="/" className="flex justify-center items-center pt-4" >
+            <img  className=' w-2/4 ' src={logo}/>
+            </NavLink>
+           </div>
          </div>
         </div>
         <div className="elements w-full h-full">

@@ -47,6 +47,116 @@ function formatLikes(value, decimals = 1) {
     year: "numeric"
   });
 }
+const handleAddToPlayList = async (videoId) => {
+  try {
+    const token = localStorage.getItem("Token");
+    const userId = localStorage.getItem("_id"); // route expects user id param per your router
+
+    if (!token) {
+      alert("You must be logged in to add to playlist");
+      return;
+    }
+    if (!userId) {
+      alert("User id missing");
+      return;
+    }
+    if (!videoId) {
+      console.error("videoId is required to add to playlist");
+      return;
+    }
+
+    const res = await fetch(`http://localhost:8000/api/v1/users/playlist/Add/${userId}`, {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ videoId })
+    });
+
+    const data = await res.json();
+    if (!res.ok) {
+      const msg = data?.message || "Failed to add to playlist";
+      console.error("AddToPlaylist error:", msg);
+      alert(msg);
+      return;
+    }
+
+    // success feedback
+    alert(data.message || "Added to playlist")
+  } catch (err) {
+    console.error("AddToPlaylist exception:", err);
+    alert("An error occurred");
+  }
+};
+
+// --- ADDED: handle add to like and watchlater (same pattern as playlist) ---
+const handleAddToLike = async (videoId) => {
+  try {
+    const token = localStorage.getItem("Token");
+    const userId = localStorage.getItem("_id");
+    if (!token) { alert("Login required"); return; }
+    if (!userId) { alert("User id missing"); return; }
+    if (!videoId) { console.error("videoId required"); return; }
+
+    // adjust endpoint if your backend route differs
+    const res = await fetch(`http://localhost:8000/api/v1/users/likeVideos/Add/${userId}`, {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ videoId })
+    });
+
+    const data = await res.json();
+    if (!res.ok) {
+      const msg = data?.message || "Failed to like video";
+      console.error("AddLike error:", msg);
+      alert(msg);
+      return;
+    }
+
+    
+  } catch (err) {
+    console.error("AddLike exception:", err);
+    alert("An error occurred");
+  }
+};
+
+const handleAddToWatchLater = async (videoId) => {
+  try {
+    const token = localStorage.getItem("Token");
+    const userId = localStorage.getItem("_id");
+    if (!token) { alert("Login required"); return; }
+    if (!userId) { alert("User id missing"); return; }
+    if (!videoId) { console.error("videoId required"); return; }
+
+    // adjust endpoint if your backend route differs
+    const res = await fetch(`http://localhost:8000/api/v1/users/watchlater/Add/${userId}`, {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ videoId })
+    });
+
+    const data = await res.json();
+    if (!res.ok) {
+      const msg = data?.message || "Failed to add to watch later";
+      console.error("WatchLater error:", msg);
+      alert(msg);
+      return;
+    }
+
+    alert(data.message || (data.inWatchLater ? "Added to Watch Later" : "Removed from Watch Later"));
+  } catch (err) {
+    console.error("WatchLater exception:", err);
+    alert("An error occurred");
+  }
+};
+
 
 function VideoInfoBar({ video }) {
   const [avatar, setAvatar] = useState(null);
@@ -95,24 +205,27 @@ function VideoInfoBar({ video }) {
         </button>
       </div>
 
-      <div className="flex items-center justify-between border-t border-gray-700 pt-3">
+      <div className="flex items-center justify-between ">
         <p className="text-sm text-gray-400">
           {formatViews(video.views)} • {formatPublishDate(video.publishedAt)}
         </p>
         <div className="flex space-x-4">
-          <button className="flex items-center space-x-1 hover:text-gray-300">
+           <button className="flex items-center space-x-1 hover:text-gray-300 bg-neutral-900 p-2 rounded-lg"
+            onClick={() => handleAddToLike(video.id)}>
             <i className="fa-solid fa-thumbs-up"></i>
             <span>{formatLikes(video.likes)}</span>
           </button>
-          <button className="flex items-center space-x-1 hover:text-gray-300">
-            <i className="fa-solid fa-thumbs-down"></i>
+          
+          <button className="flex items-center space-x-1 hover:text-gray-300 bg-neutral-900 p-2 rounded-lg"
+               onClick={() => handleAddToPlayList(video.id)}>
+               <i className="fa-solid fa-list"></i>
+               <p className='pl-2'>playList </p>
           </button>
-          <button className="flex items-center space-x-1 hover:text-gray-300">
-            <i className="fa-solid fa-share-nodes"></i>
+          <button className="flex items-center space-x-1 hover:text-gray-300 bg-neutral-900 p-2 rounded-lg"
+               onClick={() => handleAddToWatchLater(video.id)}>
+             <i className="fa-regular fa-clock"></i><p className='pl-2'>watchlater </p>
           </button>
-          <button className="flex items-center space-x-1 hover:text-gray-300">
-            <i className="fa-solid fa-download"></i>
-          </button>
+          
         </div>
       </div>
     </div>
