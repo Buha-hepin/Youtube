@@ -138,7 +138,7 @@ function Home() {
 
   return (
     <div className="h-screen w-screen">
-      <div className="w-[100%-25%] h-screen ml-56 mt-24">
+      <div className="w-[100%-25%] h-screen ml-52 mt-16">
         <div className="flex flex-wrap justify-evenly gap-4 p-5">
           {videos.map((item, idx) => (
             <Card

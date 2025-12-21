@@ -13,7 +13,8 @@ import { getvideo } from "../controllers/video.cntroller.js";
 import { addInHistory } from "../controllers/video.cntroller.js";
 import { AddToPlaylist } from "../controllers/video.cntroller.js";
 import{ addInWatchLater } from "../controllers/video.cntroller.js";
-import { AddLikeVideo } from "../controllers/video.cntroller.js";   
+import { AddLikeVideo } from "../controllers/video.cntroller.js";  
+
 
 const router = Router()
 
@@ -31,6 +32,7 @@ router.route("/register").post(
     registerUser )
 
 router.route("/login").post(loginUser)
+router.route("/Setting").get(verifyJWT , getCurrentUser)
 
 router.route("/playlist/:id").post(verifyJWT ,getUserPlaylist)
 router.route("/playlist/Add/:id").post(verifyJWT,AddToPlaylist) 

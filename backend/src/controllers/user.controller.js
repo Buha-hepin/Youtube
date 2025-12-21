@@ -290,8 +290,6 @@ const UpdateAvatarImage = asyncHandler(async(req,res)=>{
     )
 })
 
-
-
 export {
     registerUser,
     loginUser,
@@ -301,4 +299,5 @@ export {
     updateAccountDetails,
     updatecoverImage,
     UpdateAvatarImage,
+ 
 }

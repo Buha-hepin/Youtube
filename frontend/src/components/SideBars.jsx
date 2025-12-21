@@ -94,7 +94,9 @@ function SideBars() {
         
        
        <div className="manu h-28 w-full font-medium text-sm   ">
-         <div className='box h-9 w-11/12 pl-3 rounded-lg flex justify-start items-center '><i className="fa-solid fa-gear"></i> <p className=' pl-4'>  Settings</p></div>
+        <NavLink to="/Setting">
+          <div className='box h-9 w-11/12 pl-3 rounded-lg text-white flex justify-start items-center '><i className="fa-solid fa-gear"></i> <p className=' pl-4'>  Settings</p></div>
+        </NavLink>
        </div>
 
        <hr  className='  line w-5/6 h-1 ml-3 font-light text-slate-900'/>

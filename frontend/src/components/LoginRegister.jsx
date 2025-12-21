@@ -220,7 +220,7 @@ const handleChange = (e, formType) => {
               className="bg-gray-200 px-4 py-2 my-2 w-full rounded text-black"
               required
             />
-           <NavLink to="/" className="w-full flex justify-center">
+           
               
             <button
               type="submit"
@@ -228,7 +228,7 @@ const handleChange = (e, formType) => {
             >
               Login
             </button>
-           </NavLink>
+          
             {message && (
         <p className="mt-4 text-center text-sm text-red-500">{message}</p>
       )}

@@ -16,7 +16,9 @@ const getUserPlaylist = asyncHandler(async (req, res) => {
     const user = await User.findById(id).select("playList").lean();
     if (!user) throw new ApiError(404, "User not found");
     const UserPlaylist = user.playList || [];
-    return res.status(200).json({
+    return res
+    .status(200)
+    .json({
       success: true,
       data: { playList: UserPlaylist }
     });
