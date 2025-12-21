@@ -13,6 +13,7 @@ import Layout from './Layout.jsx';
 import LoginRegister from './components/LoginRegister.jsx';
 import Video from './components/video.jsx';
 import Setting from './components/Setting.jsx';
+import Search from './components/Search.jsx';
 const router = createBrowserRouter(
   createRoutesFromElements(
     <>
@@ -26,6 +27,8 @@ const router = createBrowserRouter(
         <Route path="likedvideo" element={<LikedVideo />} />
         <Route path="video/play/:videoId" element={<Video />} />
         <Route path="Setting" element={<Setting/>}/>
+        <Route path='Search' element={<Search/>}/>
+        <Route path='Search/:text' element={<Search/>}/> 
 
        
       </Route>

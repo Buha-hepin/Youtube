@@ -63,17 +63,6 @@ function SideBars() {
               </NavLink>
           </div>
        </div>
-       <hr  className='line mt-20 w-5/6 h-1 ml-3 font-light text-slate-900'/>
-         {/* re create this portion with fatch the subscribers from database .........................................................................................................................................................................................*/}
-       <div className="manu2 all flex-col place-items-center">
-          <div className="manu h-28 w-full font-medium text-sm   ">
-            <div className=' h-9 w-11/12 pl-3 rounded-lg flex justify-start items-center '>  Subscription </div>
-            <div className='box h-9 w-11/12 pl-3 rounded-lg  flex justify-start items-center'> <div className="div h-6 w-6"> <img className='rounded-full' src={gurukul} /> </div><p className='pl-4'>   Surat gurukul</p></div>
-            <div className='box h-9 w-11/12 pl-3 rounded-lg  flex justify-start items-center'> <div className="div h-6 w-6"> <img className='rounded-full' src={college} /></div><p className='pl-4'>   Apana college</p></div>
-            <div className='box h-9 w-11/12 pl-3 rounded-lg flex justify-start items-center '> <div className="div h-6 w-6"> <img className='rounded-full' src={nitish}/></div><p className=' pl-4'>  Nitish Rajput</p></div>
-            <div className='box h-9 w-11/12 pl-3 rounded-lg  flex justify-start items-center'> <div className="div h-6 w-6"> <img className='rounded-full' src={carry} /></div><p className='pl-4'>   Carry Minati</p></div>
-          </div>
-       </div>
 
        <hr  className='line mt-20 w-5/6 h-1 ml-3 font-light text-slate-900'/>
 
@@ -99,7 +88,7 @@ function SideBars() {
         </NavLink>
        </div>
 
-       <hr  className='  line w-5/6 h-1 ml-3 font-light text-slate-900'/>
+       
         </div>
 
       </div> 

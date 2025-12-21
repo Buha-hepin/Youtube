@@ -1,10 +1,11 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 
-import { NavLink } from "react-router-dom";
+import { NavLink, useParams } from "react-router-dom";
 
 const API_KEY = "AIzaSyByI6dHoSFJ13TaYIt2TFl9RfcaFCU8COk";
-// YouTube API maxResults permitted is 50 — use fixed value for consistent results
-const API_URL = `https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,statistics&chart=mostPopular&regionCode=IN&maxResults=500&key=${API_KEY}`;
+// YouTube API maxResults default
+const POPULAR_URL = `https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,statistics&chart=mostPopular&regionCode=IN&maxResults=24&key=${API_KEY}`;
+const SEARCH_URL = (q) => `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=50&q=${encodeURIComponent(q)}&key=${API_KEY}`;
 
 function shuffleArray(arr) {
   const a = arr.slice();
@@ -78,16 +79,16 @@ function Search() {
       // number to show on page
       const DISPLAY_COUNT = 24;
     
+const { text } = useParams();
+
       useEffect(() => {
-        const load = async () => {
+        async function loadPopular(){
           setLoading(true);
           setError(null);
-    
           try {
-            const res = await fetch(API_URL);
+            const res = await fetch(POPULAR_URL);
             if (!res.ok) throw new Error(`YouTube API error ${res.status}`);
             const data = await res.json();
-    
             const items = (data.items || []).map(item => ({
               id: item.id,
               title: item.snippet.title,
@@ -98,17 +99,12 @@ function Search() {
               channelId: item.snippet.channelId,
               publishedAt: item.snippet.publishedAt
             }));
-    
-            // shuffle items to get different set/order each refresh
+
             const shuffled = shuffleArray(items);
-    
-            // pick first DISPLAY_COUNT items (or fewer if less available)
             const selected = shuffled.slice(0, Math.min(DISPLAY_COUNT, shuffled.length));
-    
-            // get unique channel ids from selected items and fetch avatars
             const channelIds = Array.from(new Set(selected.map(i => i.channelId).filter(Boolean)));
             const avatarsMap = await fetchAvatarForChannels(channelIds);
-    
+
             const normalized = selected.map(i => ({
               id: i.id,
               snippet: {
@@ -121,7 +117,7 @@ function Search() {
               statistics: { viewCount: i.views },
               avatarUrl: avatarsMap[i.channelId] || ""
             }));
-    
+
             setVideos(normalized);
           } catch (err) {
             console.error(err);
@@ -129,10 +125,69 @@ function Search() {
           } finally {
             setLoading(false);
           }
-        };
-    
-        load();
-      }, []);
+        }
+
+        async function searchVideos(q){
+          setLoading(true);
+          setError(null);
+          try{
+            const sres = await fetch(SEARCH_URL(q));
+            if (!sres.ok) throw new Error(`YouTube Search API error ${sres.status}`);
+            const sdata = await sres.json();
+            const ids = (sdata.items || []).map(it => it.id?.videoId).filter(Boolean);
+            if (!ids.length){
+              setVideos([]);
+              setLoading(false);
+              return;
+            }
+
+            const vidRes = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,statistics&id=${ids.join(",")}&key=${API_KEY}`);
+            if (!vidRes.ok) throw new Error(`YouTube Videos API error ${vidRes.status}`);
+            const vidData = await vidRes.json();
+
+            const items = (vidData.items || []).map(item => ({
+              id: item.id,
+              title: item.snippet.title,
+              thumbnail: item.snippet.thumbnails?.medium?.url || item.snippet.thumbnails?.default?.url || "",
+              duration: item.contentDetails?.duration || "",
+              views: item.statistics?.viewCount || "0",
+              channelTitle: item.snippet.channelTitle,
+              channelId: item.snippet.channelId,
+              publishedAt: item.snippet.publishedAt
+            }));
+
+            const channelIds = Array.from(new Set(items.map(i => i.channelId).filter(Boolean)));
+            const avatarsMap = await fetchAvatarForChannels(channelIds);
+
+            const normalized = items.map(i => ({
+              id: i.id,
+              snippet: {
+                thumbnails: { medium: { url: i.thumbnail } },
+                title: i.title,
+                channelTitle: i.channelTitle,
+                publishedAt: i.publishedAt
+              },
+              contentDetails: { duration: i.duration },
+              statistics: { viewCount: i.views },
+              avatarUrl: avatarsMap[i.channelId] || ""
+            }));
+
+            setVideos(normalized);
+          }catch(err){
+            console.error(err);
+            setError(err.message || "Search failed");
+          }finally{
+            setLoading(false);
+          }
+        }
+
+        if (text && text.trim()){
+          searchVideos(text.trim());
+        } else {
+          loadPopular();
+        }
+
+      }, [text]);
     
       if (loading) return <div className="flex justify-center items-center h-screen">Loading...</div>;
       if (error) return <div className="flex justify-center items-center h-screen text-red-500">{error}</div>;

@@ -39,6 +39,7 @@ const verifyJWT = asyncHandler(async (req, _, next) => {
         } catch (jwtError) {
             if (jwtError.name === 'TokenExpiredError') {
                 throw new ApiError(401, "Token has expired. Please login again");
+                 {alert("Session expired. Please login again."); window.location.href="/login";}
             }
             if (jwtError.name === 'JsonWebTokenError') {
                 throw new ApiError(401, "Invalid token. Please login again");

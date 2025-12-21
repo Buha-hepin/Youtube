@@ -165,7 +165,8 @@ function History() {
 
         if (!cancelled) setVideos(merged);
       } catch (err) {
-        if (!cancelled) setError(err.message || "Failed to fetch video details");
+        if (!cancelled) {setError(err.message || "Failed to fetch video details") 
+          alert(err.message || "Failed to fetch video details") } ;
       }
     };
 

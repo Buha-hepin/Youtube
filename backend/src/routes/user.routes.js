@@ -32,6 +32,7 @@ router.route("/register").post(
     registerUser )
 
 router.route("/login").post(loginUser)
+router.route("search/:text").post(verifyJWT)
 router.route("/Setting").get(verifyJWT , getCurrentUser)
 
 router.route("/playlist/:id").post(verifyJWT ,getUserPlaylist)
