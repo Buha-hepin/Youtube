@@ -93,6 +93,7 @@ function PlayList() {
   const [playlist, setPlaylist] = useState([]);
   const [loading, setLoading] = useState(true);
   const [videos, setVideos] = useState([]);
+  const [error, setError] = useState(null);
   
 
   useEffect(() => {
@@ -102,7 +103,11 @@ function PlayList() {
         const token = localStorage.getItem("Token");
         const userId = localStorage.getItem("_id");
         if (!token && !storedUser && !userId) {
-          throw new Error("token or storedUser not found in localStorage");
+          // not authenticated — don't throw; return empty playlist
+          setPlaylist([]);
+          setError(null);
+          setLoading(false);
+          return;
         }
 
         const response = await fetch(`http://localhost:8000/api/v1/users/playlist/${userId}`, {
@@ -124,9 +129,9 @@ function PlayList() {
 
         setPlaylist(data?.data?.playList || []);
         
-      } catch (error) {
-        console.error("Error fetching playlist:", error);
-        setError(error.message);
+      } catch (err) {
+        console.error("Error fetching playlist:", err);
+        setError(err.message);
       } finally {
         setLoading(false);
       }
@@ -161,7 +166,7 @@ function PlayList() {
 
   return (
     <div className="h-screen w-screen">
-      <div className="w-[100%-25%] h-screen ml-56 mt-24">
+      <div className="w-[100%-25%] h-screen md:ml-56 ml-0 mt-24">
         <h1 className='text-4xl pl-5'>Playlists</h1>
         {videos.map((item, index) => (
           <PlaylistCard 

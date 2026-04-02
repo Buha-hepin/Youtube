@@ -56,7 +56,7 @@ function Setting() {
 
   return (
     <div className="h-screen w-screen">
-      <div className="w-[100%-25%] ml-56 mt-24 flex justify-center items-center">
+      <div className="w-[100%-25%] md:ml-56 ml-0 mt-24 flex justify-center items-center">
         <div className=" w-2/3 rounded-2xl bg-neutral-800 overflow-hidden">
 
           {/* Cover Image */}

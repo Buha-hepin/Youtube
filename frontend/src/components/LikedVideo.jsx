@@ -67,7 +67,14 @@ export default function LikedVideo() {
       setError(null);
       try {
         const token = localStorage.getItem("Token") || localStorage.getItem("token");
-        if (!token) throw new Error("Not authenticated");
+        if (!token) {
+          // unauthenticated — show empty liked list instead of an error
+          if (!cancelled) {
+            setLikedIds([]);
+            setError(null);
+          }
+          return;
+        }
 
         // try GET first (backend may expose GET /likedVideos)
         let res = await fetch(LIKED_API, {
@@ -165,7 +172,7 @@ export default function LikedVideo() {
 
   return (
     <div className="h-screen w-screen">
-      <div className="w-[100%-25%] h-screen ml-56 mt-24">
+      <div className="w-[100%-25%] h-screen md:ml-56 ml-0 mt-24">
         <h1 className="text-4xl pl-5">Liked Videos</h1>
         <div className="mt-4">
           {videos.length ? (

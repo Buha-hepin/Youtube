@@ -350,7 +350,7 @@ function Video() {
 
   return (
     <div className="h-screen w-screen">
-      <div className="w-[100%-25%] h-screen ml-56 mt-10">
+      <div className="w-[100%-25%] h-screen md:ml-56 ml-0 mt-10">
         <div className="w-full max-w-full h-full max-h-screen p-5 flex">
           <div className="w-9/12 h-screen aspect-video rounded-lg mt-4 shadow-md overflow-hidden">
             <div className="aspect-video">

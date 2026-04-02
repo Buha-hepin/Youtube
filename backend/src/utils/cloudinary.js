@@ -28,7 +28,7 @@ const uploadOnCloudinary = async (localFilePath) => {
     console.error("❌ Cloudinary upload error:", error.message);
     if (localFilePath && fs.existsSync(localFilePath)) {
       await fs.promises.unlink(localFilePath);
-    }
+    } 
     return null;
   }
 };

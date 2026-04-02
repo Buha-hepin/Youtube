@@ -14,6 +14,8 @@ import LoginRegister from './components/LoginRegister.jsx';
 import Video from './components/video.jsx';
 import Setting from './components/Setting.jsx';
 import Search from './components/Search.jsx';
+
+
 const router = createBrowserRouter(
   createRoutesFromElements(
     <>

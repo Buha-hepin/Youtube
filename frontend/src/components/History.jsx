@@ -72,9 +72,17 @@ function History() {
     setLoading(true);
     setError(null);
     try {
-      const token = localStorage.getItem("Token");
+      const token = localStorage.getItem("Token") || localStorage.getItem("token");
       console.log("DEBUG token:", token);
-      if (!token) throw new Error("Not authenticated (no token in localStorage)");
+      if (!token) {
+        // not authenticated — show empty history instead of an error
+        if (!cancelled) {
+          setHistoryEntries([]);
+          setError(null);
+          setLoading(false);
+        }
+        return;
+      }
 
       const response = await fetch(SERVER_HISTORY_URL, {
         method: "POST",
@@ -179,7 +187,7 @@ function History() {
 
   return (
     <div className="h-screen w-screen">
-      <div className="w-[100%-25%] h-screen ml-56 mt-24">
+      <div className="w-[100%-25%] h-screen md:ml-56 ml-0 mt-24">
         <h1 className="text-4xl pl-5">Watch History</h1>
         <div className="mt-4">
           {videos.length ? (

@@ -33,8 +33,16 @@ function Navbar(){
 
     return (
         <>
-    <div className="nevbar  h-16 w-full pl-56 bg-black  fixed logo1 z-40">
+    <div className="nevbar h-16 w-full bg-black fixed z-40 md:pl-56 pl-4">
         <div className="h-16 w-full bg-black flex justify-center items-center" >
+          {/* mobile hamburger: visible only on small screens */}
+          <div className="absolute left-4 top-3 md:hidden">
+            <button aria-label="Open menu" onClick={()=>{ try { window.dispatchEvent(new Event('toggle-sidebar')) } catch(e){} }} className="p-2 rounded-md text-white hover:bg-white/10">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
           <div className='h-9 w-10/12  flex justify-center'>
              {/* Search form - controlled input navigates to /Search/:text */}
              <SearchBox />

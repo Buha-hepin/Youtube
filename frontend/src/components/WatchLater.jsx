@@ -63,8 +63,12 @@ export default function WatchLater() {
       setError(null);
       const token = localStorage.getItem("Token") || localStorage.getItem("token");
       if (!token) {
-        setError("Not authenticated");
-        setLoading(false);
+        // not authenticated — don't show an error page, just show empty list
+        if (!cancelled) {
+          setError(null);
+          setIds([]);
+          setLoading(false);
+        }
         return;
       }
 
@@ -150,7 +154,7 @@ export default function WatchLater() {
 
   return (
     <div className="h-screen w-screen">
-      <div className="w-[100%-25%] h-screen ml-56 mt-24">
+      <div className="w-[100%-25%] h-screen md:ml-56 ml-0 mt-24">
         <h1 className="text-4xl pl-5">Watch Later</h1>
         <div className="flex flex-wrap justify-start gap-4 p-5">
           {videos.length ? videos.map((v, idx) => (
